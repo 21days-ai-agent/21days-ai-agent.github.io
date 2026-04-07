@@ -979,29 +979,37 @@
         <form id="register-form" onsubmit="handleSubmit(event)">
           <div class="form-grid">
             <div class="form-field">
-              <label for="fullname">Họ và tên *</label>
+              <label for="fullname">Họ và tên của bạn là gì? *</label>
               <input id="fullname" name="fullname" type="text" placeholder="Nguyễn Văn A" required />
             </div>
             <div class="form-field">
-              <label for="phone">Số điện thoại / Zalo *</label>
+              <label for="phone">Số điện thoại / Zalo để Linh liên hệ đặt lịch phỏng vấn: *</label>
               <input id="phone" name="phone" type="tel" placeholder="0912 345 678" required />
             </div>
             <div class="form-field full">
-              <label for="occupation">Bạn đang làm gì? *</label>
-              <input id="occupation" name="occupation" type="text" placeholder="Ví dụ: sinh viên năm 3, freelancer, nhân viên văn phòng..." required />
+              <label for="occupation">Công việc hiện tại & Rào cản lớn nhất khi muốn tự xây tool/web? *</label>
+              <input id="occupation" name="occupation" type="text" placeholder="Ví dụ: Freelancer, đang gặp khó khăn khi muốn tự build landing page..." required />
             </div>
             <div class="form-field full">
-              <label for="reason">Tại sao bạn muốn tham gia? *</label>
-              <textarea id="reason" name="reason" placeholder="Nói thật lý do bạn muốn thử — mình đọc kỹ từng cái..." required></textarea>
+              <label for="reason">Tại sao bạn chọn Thử thách 21 ngày này thay vì học code bài bản? *</label>
+              <textarea id="reason" name="reason" placeholder="Nói thật lý do của bạn — mình đọc kỹ từng cái..." required></textarea>
             </div>
-            <div class="form-field full">
+            <div class="form-field">
               <label for="experience">Bạn có kinh nghiệm gì với AI chưa?</label>
               <select id="experience" name="experience">
                 <option value="">Chọn một...</option>
                 <option value="none">Chưa dùng gì</option>
                 <option value="chatgpt">Đã dùng ChatGPT cơ bản</option>
                 <option value="prompting">Biết prompting cơ bản</option>
-                <option value="advanced">Đang dùng AI hàng ngày trong công việc</option>
+                <option value="advanced">Đang dùng chuyên sâu</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="commitment">Cam kết cọc 300k & đi hết 21 ngày? *</label>
+              <select id="commitment" name="commitment" required>
+                <option value="">Hãy chọn một...</option>
+                <option value="ready">Sẵn sàng (Build web 2 ngày đầu)</option>
+                <option value="need-info">Cần hỏi thêm thông tin</option>
               </select>
             </div>
           </div>
@@ -1076,7 +1084,8 @@
         phone:      form.phone.value.trim(),
         occupation: form.occupation.value.trim(),
         reason:     form.reason.value.trim(),
-        experience: form.experience.value
+        experience: form.experience.value,
+        commitment: form.commitment.value
       };
 
       try {
