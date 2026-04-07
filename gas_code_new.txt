@@ -1,0 +1,27 @@
+// 1. ANH COPY TOÀN BỘ ĐOẠN CODE BÊN DƯỚI:
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const params = e.parameter;
+  
+  // Script này sẽ ghi đầy đủ 7 cột thông tin
+  sheet.appendRow([
+    params.timestamp,
+    params.fullname,
+    params.phone,
+    params.occupation,
+    params.reason,
+    params.experience,
+    params.commitment
+  ]);
+  
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// 2. SAU ĐÓ ANH DÁN VÀO CỬA SỔ APPS SCRIPT
+// 3. BẤM BIỂU TƯỢNG "LƯU" (Cái đĩa mềm)
+// 4. BẤM "TRIỂN KHAI" (Deploy) -> "BẢN TRIỂN KHAI MỚI" (New Deployment)
+// 5. CHỌN "ỨNG DỤNG WEB" (Web App), MỤC "AI CÓ QUYỀN TRUY CẬP" CHỌN "AI CŨNG ĐƯỢC" (Anyone).
+// 6. COPY CÁI URL CỐI CÙNG GỬI CHO EM ĐỂ EM THAY VÀO WEBSITE CHO ANH LÀ XONG! nhen anh Linh!

@@ -1068,7 +1068,7 @@
     // Bước 1: Tạo Google Sheet mới
     // Bước 2: Extensions → Apps Script → dán code GAS bên dưới → Deploy as Web App (Anyone)
     // Bước 3: Thay APPS_SCRIPT_URL bằng URL sau khi deploy
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeQEFyO42CnTYOmQHf4xm06NdD2k0OkJzTTtr-SQEjfjoZWb9dBy09D1OnM-4Ax-TaNw/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWe0UPHJ7yiyAe-F9kZT-LTsVfLF0seFiFWEyQBYVyDZv-1DatLc1opwDtGrT2jzIlbQ/exec';
 
     async function handleSubmit(e) {
       e.preventDefault();
@@ -1122,7 +1122,8 @@
         params.phone,
         params.occupation,
         params.reason,
-        params.experience
+        params.experience,
+        params.commitment
       ]);
       return ContentService
         .createTextOutput(JSON.stringify({ status: 'ok' }))
